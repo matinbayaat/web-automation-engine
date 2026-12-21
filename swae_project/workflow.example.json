@@ -1,0 +1,19 @@
+{
+  "name": "example-login-and-export",
+  "session_id": "acct-1",
+  "variables": {"base": "https://app.example.com", "user": "demo@example.com"},
+  "auth_check": {"url": "{{base}}/dashboard", "selector": "#logout"},
+  "login_steps": [
+    {"id": "open-login", "action": "goto", "url": "{{base}}/login"},
+    {"id": "creds", "action": "form", "text_hint": "Sign in", "submit": "button[type=submit]",
+     "fields": [{"selector": ["#email", "input[type=email]"], "value": "{{user}}"},
+                {"selector": "#password", "value": "{{env:APP_PASSWORD}}"}]},
+    {"id": "logged-in", "action": "wait_for", "selector": "#logout", "timeout_ms": 20000}
+  ],
+  "steps": [
+    {"id": "dismiss-banner", "action": "click", "selector": "#cookie-ok", "optional": true},
+    {"id": "report", "action": "goto", "url": "{{base}}/reports/monthly"},
+    {"id": "total", "action": "extract", "selector": ".total", "save_as": "total"},
+    {"id": "verify", "action": "assert_text", "selector": "h1", "value": "Monthly", "options": {"ignore_case": true}}
+  ]
+}
