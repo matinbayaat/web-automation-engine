@@ -1,0 +1,5 @@
+data/
+logs/
+reports/
+artifacts/
+__pycache__/
